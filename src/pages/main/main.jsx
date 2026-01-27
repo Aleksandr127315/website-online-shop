@@ -1,22 +1,29 @@
 import { useState, useEffect } from 'react';
 import { productService } from '../../services/productService';
 import { ProductCard } from './components';
+import { ProductCardSkeleton } from '../../components';
 export const Main = () => {
 	const [products, setProducts] = useState([]);
+	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
 		productService.getAll().then((data) => {
 			setProducts(data);
+			setIsLoading(false);
 		});
 	}, []);
 
 	return (
 		<section className="my-8">
-			<h1 className="pb-8 text-4xl">Главаная</h1>
+			<h1 className="pb-8 text-4xl">Главная</h1>
 			<ul className="my-4 flex flex-wrap justify-center gap-10 w-max-400">
-				{products.map((product) => (
-					<ProductCard product={product} key={product.id} />
-				))}
+				{isLoading
+					? Array.from({ length: 6 }).map((_, i) => (
+							<ProductCardSkeleton key={i} />
+						))
+					: products.map((product) => (
+							<ProductCard product={product} key={product.id} />
+						))}
 			</ul>
 		</section>
 	);
