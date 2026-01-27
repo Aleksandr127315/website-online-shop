@@ -6,33 +6,37 @@ import { FiHeart } from 'react-icons/fi';
 export const ProductCard = ({ product }) => {
 	const [isFavorite, setIsFavorite] = useState(false);
 	return (
-		<li
-			key={product.id}
-			className="flex flex-col items-center border rounded-xl p-4 w-90"
-		>
-			<Link
-				to={`/product/${product.id}`}
-				className="flex flex-col items-center text-center"
-			>
-				<img
-					src={product.image}
-					alt={product.name}
-					className="w-84 rounded-xl mb-2"
-				/>
-				<span className="font-semibold">{product.name}</span>
-				<span className="text-gray-800">{product.price} руб</span>
+		<li className="flex flex-col border rounded-2xl p-4 w-80 transition bg-white hover:shadow-xl hover:-translate-y-1">
+			<Link to={`/product/${product.id}`}>
+				<div className="relative">
+					<img
+						src={product.image}
+						alt={product.name}
+						className="w-full  h-56 rounded-xl  object-cover"
+					/>
+					<FiHeart
+						onClick={(e) => {
+							e.preventDefault();
+							setIsFavorite(!isFavorite);
+						}}
+						className={`
+      absolute top-1 right-1 h-8 w-8 cursor-pointer transition ${isFavorite ? 'text-black' : 'text-white hover:text-gray-500'}`}
+					/>
+				</div>
+				<h3 className="mt-4 text-center font-medium text-base line-clamp-2">
+					{product.name}
+				</h3>
+				<span className="mt-2 text-center text-2xl font-bold">
+					{product.price} руб
+				</span>
+				<span className="block mt-1 text-sm text-gray-500 text-center">
+					{product.floor === 'unisex'
+						? 'Unisex'
+						: product.floor === 'man'
+							? 'Man'
+							: 'Wooman'}
+				</span>
 			</Link>
-			<div className="flex items-center mt-4" product={product}>
-				<Button variant="secondary" className="mr-6">
-					Добавить в корзину
-				</Button>
-				<FiHeart
-					onClick={() => setIsFavorite(!isFavorite)}
-					className={`h-8 w-8  cursor-pointer transition-colors ${
-						isFavorite ? 'text-black' : 'text-gray-200'
-					}`}
-				/>
-			</div>
 		</li>
 	);
 };
