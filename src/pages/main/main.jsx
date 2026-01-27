@@ -15,7 +15,7 @@ export const Main = () => {
 			<h1 className="pb-8 text-4xl">Главаная</h1>
 			<ul className="my-4 flex flex-wrap justify-center gap-10 w-max-400">
 				{products.map((product) => (
-					<ProductCard product={product} />
+					<ProductCard product={product} key={product.id} />
 				))}
 			</ul>
 		</section>
