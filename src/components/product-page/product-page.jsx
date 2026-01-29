@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { productService } from '../../services/productService';
-import { ProductDetails } from './product-details';
+import { ProductDetails } from './components';
 
 export const ProductPage = () => {
 	const { id } = useParams();
