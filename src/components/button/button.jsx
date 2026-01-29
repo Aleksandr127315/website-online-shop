@@ -6,7 +6,7 @@ export const Button = ({
 	className = '',
 	disabled = false,
 }) => {
-	const base = 'h-12 w-50 rounded-lg text-lg transition';
+	const base = 'h-12 w-50 rounded-lg text-lg transition h-full';
 
 	const variants = {
 		default: 'bg-gray-800 text-white hover:bg-gray-700 cursor-pointer',
