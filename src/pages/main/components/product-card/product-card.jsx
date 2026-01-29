@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from '../../../../components';
 import { FiHeart } from 'react-icons/fi';
 
 export const ProductCard = ({ product }) => {

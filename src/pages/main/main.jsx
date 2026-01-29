@@ -15,7 +15,7 @@ export const Main = () => {
 
 	return (
 		<section className="my-8">
-			<h1 className="pb-8 text-4xl">Главная</h1>
+			<h1 className="pb-8 text-4xl">Каталог Товаров</h1>
 			<ul className="my-4 flex flex-wrap justify-center gap-10 w-max-400">
 				{isLoading
 					? Array.from({ length: 6 }).map((_, i) => (
